@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HOT.BUILT — Hot Sauce Kits</title>
+<!--Dependencies (CDN): This template requires an internet connection during local development. Google Fonts (Anton,
+Bebas Neue) and Font Awesome 6.5.2 are loaded via CDN. Before deploying, you may optionally self-host these — see
+ the included font-face-rules.css for ready-made @font-face declarations.-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="/void/New folder/assets/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">HOT<span>.</span>BUILT</div>
+  <div class="nav-links">
+    <a class="nav-link" href="#kits">Kits</a>
+    <a class="nav-link" href="#process">Process</a>
+    <a class="nav-link" href="#features">Why us</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="nav-signin-btn" id="navSigninBtn" aria-label="Sign in">
+      <i class="fa-regular fa-user"></i> Sign in
+    </button>
+    <button class="nav-cta" onclick="document.getElementById('kits').scrollIntoView({behavior:'smooth'})">Shop now</button>
+  </div>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="nav-drawer" id="nav-drawer">
+  <a class="nav-link" href="#kits" onclick="closeDrawer()">Kits</a>
+  <a class="nav-link" href="#process" onclick="closeDrawer()">Process</a>
+  <a class="nav-link" href="#features" onclick="closeDrawer()">Why us</a>
+  <button class="nav-signin-btn" onclick="closeDrawer();openModal()" style="width:100%;justify-content:center">
+    <i class="fa-regular fa-user"></i> Sign in
+  </button>
+  <button class="nav-cta" onclick="closeDrawer(); document.getElementById('kits').scrollIntoView({behavior:'smooth'})">Shop now</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     LOGIN / SIGN-UP MODAL
+═══════════════════════════════════════════ -->
+<div class="hb-modal-backdrop" id="hbModalBackdrop" role="dialog" aria-modal="true" aria-label="Account">
+  <div class="hb-modal-card" id="hbModalCard">
+
+    <!-- close -->
+    <button class="hb-modal-close" id="hbModalClose" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <!-- LEFT PANEL -->
+    <div class="hb-modal-left">
+      <div class="hb-ml-pepper hb-ml-p1"><i class="fa-solid fa-pepper-hot"></i></div>
+      <div class="hb-ml-pepper hb-ml-p2"><i class="fa-solid fa-pepper-hot"></i></div>
+      <div class="hb-ml-logo">HOT<span>.</span>BUILT</div>
+      <div class="hb-ml-tagline">Craft hot sauce kits<br>for bold kitchens.</div>
+
+      <div class="hb-ml-ctx active" id="hbCtxSignin">
+        <h3>New here?</h3>
+        <p>Create an account and start building your first sauce kit today.</p>
+        <button class="hb-ghost-btn" onclick="hbShowPanel('signup')">Create account</button>
+      </div>
+      <div class="hb-ml-ctx" id="hbCtxSignup">
+        <h3>Welcome back</h3>
+        <p>Already have a HOT.BUILT account? Sign in to your orders.</p>
+        <button class="hb-ghost-btn" onclick="hbShowPanel('signin')">Sign in</button>
+      </div>
+
+      <div class="hb-ml-badges">
+        <div class="hb-badge"><i class="fa-solid fa-truck-fast"></i> Free shipping $50+</div>
+        <div class="hb-badge"><i class="fa-solid fa-circle-check"></i> 30-day guarantee</div>
+        <div class="hb-badge"><i class="fa-solid fa-leaf"></i> All natural</div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="hb-modal-right">
+
+      <!-- SIGN IN -->
+      <div class="hb-form-panel active" id="hbPanelSignin">
+        <div class="hb-form-eyebrow">Welcome back</div>
+        <div class="hb-form-title">Sign In</div>
+        <div class="hb-form-sub">Access your orders, kits, and account details.</div>
+
+        <div class="hb-social-row">
+          <button class="hb-social-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="hb-social-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </button>
+        </div>
+
+        <div class="hb-divider"><div class="hb-div-line"></div><div class="hb-div-txt">or</div><div class="hb-div-line"></div></div>
+
+        <form id="hbSigninForm" novalidate>
+          <div class="hb-field">
+            <label for="hb-si-email">Email</label>
+            <input type="email" id="hb-si-email" placeholder="you@example.com" autocomplete="email" required />
+            <div class="hb-field-err" id="hb-si-email-err"></div>
+          </div>
+          <div class="hb-field">
+            <label for="hb-si-pass">Password</label>
+            <input type="password" id="hb-si-pass" placeholder="••••••••" autocomplete="current-password" required />
+            <div class="hb-field-err" id="hb-si-pass-err"></div>
+          </div>
+          <button class="hb-submit-btn" type="submit" id="hb-si-btn">
+            Sign in <i class="fa-solid fa-arrow-right" style="margin-left:6px;font-size:11px"></i>
+          </button>
+        </form>
+
+        <div class="hb-form-foot">
+          <a href="#" style="color:#555;font-weight:400;margin-right:12px" onclick="return false">Forgot password?</a>
+          No account? <a href="#" onclick="hbShowPanel('signup');return false">Sign up</a>
+        </div>
+      </div>
+
+      <!-- SIGN UP -->
+      <div class="hb-form-panel" id="hbPanelSignup">
+        <div class="hb-form-eyebrow">Join the heat</div>
+        <div class="hb-form-title">Create Account</div>
+        <div class="hb-form-sub">Start building bold sauces. Free to join.</div>
+
+        <div class="hb-social-row">
+          <button class="hb-social-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="hb-social-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </button>
+        </div>
+
+        <div class="hb-divider"><div class="hb-div-line"></div><div class="hb-div-txt">or</div><div class="hb-div-line"></div></div>
+
+        <form id="hbSignupForm" novalidate>
+          <div class="hb-field-row">
+            <div class="hb-field">
+              <label for="hb-su-first">First name</label>
+              <input type="text" id="hb-su-first" placeholder="Alex" autocomplete="given-name" required />
+              <div class="hb-field-err" id="hb-su-first-err"></div>
+            </div>
+            <div class="hb-field">
+              <label for="hb-su-last">Last name</label>
+              <input type="text" id="hb-su-last" placeholder="Rivera" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="hb-field">
+            <label for="hb-su-email">Email</label>
+            <input type="email" id="hb-su-email" placeholder="you@example.com" autocomplete="email" required />
+            <div class="hb-field-err" id="hb-su-email-err"></div>
+          </div>
+          <div class="hb-field">
+            <label for="hb-su-pass">Password</label>
+            <input type="password" id="hb-su-pass" placeholder="Min. 8 characters" autocomplete="new-password" minlength="8" required />
+            <div class="hb-pw-strength">
+              <div class="hb-pw-bars">
+                <div class="hb-pw-bar" id="hbPb1"></div>
+                <div class="hb-pw-bar" id="hbPb2"></div>
+                <div class="hb-pw-bar" id="hbPb3"></div>
+                <div class="hb-pw-bar" id="hbPb4"></div>
+              </div>
+              <div class="hb-pw-lbl" id="hbPwLbl"></div>
+            </div>
+            <div class="hb-field-err" id="hb-su-pass-err"></div>
+          </div>
+          <div class="hb-field">
+            <label for="hb-su-pass2">Confirm password</label>
+            <input type="password" id="hb-su-pass2" placeholder="Repeat password" autocomplete="new-password" required />
+            <div class="hb-field-err" id="hb-su-pass2-err"></div>
+          </div>
+          <button class="hb-submit-btn" type="submit" id="hb-su-btn">
+            Create account <i class="fa-solid fa-fire" style="margin-left:6px;font-size:11px"></i>
+          </button>
+        </form>
+
+        <div class="hb-form-foot">
+          Already have an account? <a href="#" onclick="hbShowPanel('signin');return false">Sign in</a>
+        </div>
+      </div>
+
+    </div><!-- /hb-modal-right -->
+  </div><!-- /hb-modal-card -->
+</div><!-- /hb-modal-backdrop -->
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-glow" id="hero-glow"></div>
+  <div class="pepper-bg" style="top:40px;left:40px;transform:rotate(-20deg)"><i class="fa-solid fa-pepper-hot"></i></div>
+  <div class="pepper-bg" style="bottom:140px;right:40px;transform:rotate(15deg)"><i class="fa-solid fa-pepper-hot"></i></div>
+  <div class="hero-badge" id="hbadge">New 2026 Collection</div>
+
+  <div class="hero-title-wrap" id="htitle-wrap">
+    <!-- <h1 class="hero-title left" id="htitle-left">Make Your</h1> -->
+    <div class="bottle-showcase" id="bottle-showcase">
+      <div class="bottle-slot active" id="slot-0" data-index="0" style="--glow-color: rgba(224,42,42,0.6)">
+        <h1 class="left">Red</h1>
+        <img src="/void/New folder/assets/img/red.png" alt="Red Chilli Sauce" draggable="false" />
+        <h1 class="right">chilli</h1>
+        <div class="pepper-bg" style="top:40px;left:90px;transform:rotate(40deg);z-index:-1;"><i class="fa-solid fa-pepper-hot"></i></div>
+      </div>
+      <div class="bottle-slot next" id="slot-1" data-index="1" style="--glow-color: rgba(220,200,50,0.6)">
+        <h1 class="left">yellow</h1>
+        <img src="/void/New folder/assets/img/yellow.png" alt="Mustard Sauce" draggable="false" />
+        <h1 class="right">Mustard</h1>
+        <div class="pepper-bg" style="top:60px;left:290px;transform:rotate(-60deg);z-index:-1;"><i class="fa-solid fa-pepper-hot" style="color: yellow;"></i></div>
+      </div>
+      <div class="bottle-slot hidden" id="slot-2" data-index="2" style="--glow-color: rgba(100,220,80,0.6)">
+        <h1 class="left">green</h1>
+        <img src="/void/New folder/assets/img/green.png" alt="Green Chilli Sauce" draggable="false" />
+        <h1 class="right">chilli</h1>
+        <div class="pepper-bg" style="top:180px;right:70%;transform:rotate(50deg);z-index:-1;"><i class="fa-solid fa-pepper-hot" style="color: green;"></i></div>
+      </div>
+    </div>
+    <!-- <h1 class="hero-title right" id="htitle-right"><span>Own Fire</span></h1> -->
+  </div>
+
+  <div class="bottle-label" id="bottle-label">Red Chilli Sauce</div>
+  <div class="bottle-dots" id="bottle-dots">
+    <div class="bottle-dot active" data-index="0"></div>
+    <div class="bottle-dot" data-index="1"></div>
+    <div class="bottle-dot" data-index="2"></div>
+  </div>
+  <p class="hero-sub" id="hsub">Craft bold, all-natural hot sauces at home. From mild citrus to scorching ghost pepper — your kitchen, your heat.</p>
+  <div class="hero-cta" id="hcta">
+    <button class="btn-primary" onclick="document.getElementById('kits').scrollIntoView({behavior:'smooth'})">Shop kits</button>
+    <button class="btn-secondary" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">Watch how it works</button>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label" id="feat-label">Why craft it yourself</div>
+  <div class="section-title" id="feat-title">Built different</div>
+  <div class="cards">
+    <div class="card" id="c1">
+      <span class="card-icon"><i class="fa-solid fa-clock"></i></span>
+      <div class="card-num">24h</div>
+      <div class="card-bar"></div>
+      <div class="card-title">Ready in 24 hours</div>
+      <div class="card-desc">No waiting weeks. Your sauce goes from kit to bottle in a single day.</div>
+    </div>
+    <div class="card" id="c2">
+      <span class="card-icon"><i class="fa-solid fa-jar"></i></span>
+      <div class="card-num">4</div>
+      <div class="card-bar"></div>
+      <div class="card-title">Bottles per kit</div>
+      <div class="card-desc">Each kit yields four full-size woozy bottles you can keep, gift, or sell.</div>
+    </div>
+    <div class="card" id="c3">
+      <span class="card-icon"><i class="fa-solid fa-leaf"></i></span>
+      <div class="card-num">0</div>
+      <div class="card-bar"></div>
+      <div class="card-title">Artificial ingredients</div>
+      <div class="card-desc">All-natural dried chilies, premium spice blends, real vinegar. Nothing fake.</div>
+    </div>
+    <div class="card" id="c4">
+      <span class="card-icon"><i class="fa-solid fa-fire"></i></span>
+      <div class="card-num">&#8734;</div>
+      <div class="card-bar"></div>
+      <div class="card-title">Flavor combos</div>
+      <div class="card-desc">Every kit is a starting point. Swap peppers, add fruit, adjust heat.</div>
+    </div>
+  </div>
+</section>
+
+<!-- KITS -->
+<section class="kits" id="kits">
+  <div class="section-label" id="kits-label">2026 lineup</div>
+  <div class="section-title" id="kits-title">Pick your heat</div>
+  <div class="kit-grid">
+
+    <div class="kit-card mild" id="k1">
+      <img class="kit-bottle" src="/void/New folder/assets/img/Citrus Grove.png" alt="Citrus Grove bottle" />
+      
+      <div class="kit-card-bg">
+        <div class="kit-card-inner">
+          <div class="kit-heat">Mild · 1,000–5,000 SHU</div>
+          <div class="kit-name">Citrus Grove</div>
+          <div class="heat-meter">
+            <div class="heat-meter-top">
+              <span class="heat-meter-lbl">Heat level</span>
+              <span class="heat-meter-val">1K–5K SHU</span>
+            </div>
+            <div class="heat-track"><div class="heat-fill" data-width="18%"></div></div>
+          </div>
+          <div class="kit-ingredients">
+            <span class="ingr-chip"><i class="fa-solid fa-lemon"></i> Citrus</span>
+            <span class="ingr-chip"><i class="fa-solid fa-pepper-hot"></i> Jalapeño</span>
+            <span class="ingr-chip"><i class="fa-solid fa-mortar-pestle"></i> Garlic</span>
+            <span class="ingr-chip"><i class="fa-solid fa-seedling"></i> Herbs</span>
+          </div>
+          <div class="kit-bottom">
+            <span class="kit-tag">Beginner friendly</span>
+            <span class="kit-price">$34.95</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit-card mild" id="k2">
+      <img class="kit-bottle" src="/void/New folder/assets/img/yellow.png" alt="Mustard bottle" />
+      <div class="kit-card-bg">
+        <div class="kit-card-inner">
+          <div class="kit-heat">Mild · 500–2,000 SHU</div>
+          <div class="kit-name">Mustard</div>
+          <div class="heat-meter">
+            <div class="heat-meter-top">
+              <span class="heat-meter-lbl">Heat level</span>
+              <span class="heat-meter-val">500–2K SHU</span>
+            </div>
+            <div class="heat-track"><div class="heat-fill" data-width="10%"></div></div>
+          </div>
+          <div class="kit-ingredients">
+            <span class="ingr-chip"><i class="fa-solid fa-sun"></i> Mustard seed</span>
+            <span class="ingr-chip"><i class="fa-solid fa-lemon"></i> Turmeric</span>
+            <span class="ingr-chip"><i class="fa-solid fa-mortar-pestle"></i> Garlic</span>
+            <span class="ingr-chip"><i class="fa-solid fa-droplet"></i> Honey</span>
+          </div>
+          <div class="kit-bottom">
+            <span class="kit-tag">Beginner friendly</span>
+            <span class="kit-price">$34.95</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit-card hot" id="k3">
+      <img class="kit-bottle" src="/void/New folder/assets/img/green.png" alt="Green Chilli bottle" />
+      <div class="kit-card-bg">
+        <div class="kit-card-inner">
+          <div class="kit-heat">Hot · 7,000–10,000 SHU</div>
+          <div class="kit-name">Green Chilli</div>
+          <div class="heat-meter">
+            <div class="heat-meter-top">
+              <span class="heat-meter-lbl">Heat level</span>
+              <span class="heat-meter-val">7K–10K SHU</span>
+            </div>
+            <div class="heat-track"><div class="heat-fill" data-width="42%"></div></div>
+          </div>
+          <div class="kit-ingredients">
+            <span class="ingr-chip"><i class="fa-solid fa-pepper-hot"></i> Green chilli</span>
+            <span class="ingr-chip"><i class="fa-solid fa-mortar-pestle"></i> Garlic</span>
+            <span class="ingr-chip"><i class="fa-solid fa-leaf"></i> Coriander</span>
+            <span class="ingr-chip"><i class="fa-solid fa-lemon"></i> Lime</span>
+          </div>
+          <div class="kit-bottom">
+            <span class="kit-tag">Fan favourite</span>
+            <span class="kit-price">$39.95</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit-card hot" id="k4">
+      <img class="kit-bottle" src="/void/New folder/assets/img/smoky habanero.png" alt="Smoky Habanero bottle" />
+      <div class="kit-card-bg">
+        <div class="kit-card-inner">
+          <div class="kit-heat">Hot · 30,000–100,000 SHU</div>
+          <div class="kit-name">Smoky Habanero</div>
+          <div class="heat-meter">
+            <div class="heat-meter-top">
+              <span class="heat-meter-lbl">Heat level</span>
+              <span class="heat-meter-val">30K–100K SHU</span>
+            </div>
+            <div class="heat-track"><div class="heat-fill" data-width="58%"></div></div>
+          </div>
+          <div class="kit-ingredients">
+            <span class="ingr-chip"><i class="fa-solid fa-pepper-hot"></i> Habanero</span>
+            <span class="ingr-chip"><i class="fa-solid fa-fire-flame-curved"></i> Smoked oil</span>
+            <span class="ingr-chip"><i class="fa-solid fa-circle-dot"></i> Tomato</span>
+            <span class="ingr-chip"><i class="fa-solid fa-bowl-food"></i> Onion</span>
+          </div>
+          <div class="kit-bottom">
+            <span class="kit-tag">Most popular</span>
+            <span class="kit-price">$44.95</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit-card extreme" id="k5">
+      <img class="kit-bottle" src="/void/New folder/assets/img/red.png" alt="Red Chilli bottle" />
+      <div class="kit-card-bg">
+        <div class="kit-card-inner">
+          <div class="kit-heat">Extreme · 100,000–1M SHU</div>
+          <div class="kit-name">Red Chilli</div>
+          <div class="heat-meter">
+            <div class="heat-meter-top">
+              <span class="heat-meter-lbl">Heat level</span>
+              <span class="heat-meter-val">100K–1M SHU</span>
+            </div>
+            <div class="heat-track"><div class="heat-fill" data-width="76%"></div></div>
+          </div>
+          <div class="kit-ingredients">
+            <span class="ingr-chip"><i class="fa-solid fa-pepper-hot"></i> Red chilli</span>
+            <span class="ingr-chip"><i class="fa-solid fa-mortar-pestle"></i> Garlic</span>
+            <span class="ingr-chip"><i class="fa-solid fa-circle-dot"></i> Tomato</span>
+            <span class="ingr-chip"><i class="fa-solid fa-jar"></i> Fermented</span>
+          </div>
+          <div class="kit-bottom">
+            <span class="kit-tag">Not for the faint</span>
+            <span class="kit-price">$54.95</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit-card extreme" id="k6">
+      <img class="kit-bottle" src="/void/New folder/assets/img/ghost reaper.png" alt="Ghost Reaper bottle" />
+      <div class="kit-card-bg">
+        <div class="kit-card-inner">
+          <div class="kit-heat">Extreme · 1M+ SHU</div>
+          <div class="kit-name">Ghost Reaper</div>
+          <div class="heat-meter">
+            <div class="heat-meter-top">
+              <span class="heat-meter-lbl">Heat level</span>
+              <span class="heat-meter-val">1M+ SHU</span>
+            </div>
+            <div class="heat-track"><div class="heat-fill" data-width="96%"></div></div>
+          </div>
+          <div class="kit-ingredients">
+            <span class="ingr-chip"><i class="fa-solid fa-skull"></i> Ghost pepper</span>
+            <span class="ingr-chip"><i class="fa-solid fa-fire"></i> Reaper</span>
+            <span class="ingr-chip"><i class="fa-solid fa-jar"></i> Fermented</span>
+            <span class="ingr-chip"><i class="fa-solid fa-flask"></i> Extract</span>
+          </div>
+          <div class="kit-bottom">
+            <span class="kit-tag">Not for the faint</span>
+            <span class="kit-price">$59.95</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label" id="proc-label">How it works</div>
+  <div class="section-title" id="proc-title">Four steps to fire</div>
+  <div class="steps">
+    <div class="step" id="s1">
+      <div class="step-num">01</div>
+      <div class="step-dot"></div>
+      <div class="step-content">
+        <div class="step-title">Open your kit</div>
+        <div class="step-desc">Everything you need is inside — dried chilies, spice blend, bottles, funnel, gloves, and recipe cards.</div>
+        <div class="step-tags">
+          <span class="step-tag">Dried chilies</span>
+          <span class="step-tag">Spice blend</span>
+          <span class="step-tag">Gloves</span>
+          <span class="step-tag">Recipe cards</span>
+        </div>
+      </div>
+      <div class="step-icon"><i class="fa-solid fa-box-open"></i></div>
+    </div>
+    <div class="step" id="s2">
+      <div class="step-num">02</div>
+      <div class="step-dot"></div>
+      <div class="step-content">
+        <div class="step-title">Blend &amp; simmer</div>
+        <div class="step-desc">Rehydrate your peppers, add your spice blend and vinegar, then blend until silky smooth. Takes about 15 minutes.</div>
+        <div class="step-tags">
+          <span class="step-tag">15 minutes</span>
+          <span class="step-tag">Real vinegar</span>
+          <span class="step-tag">No cooking skill needed</span>
+        </div>
+      </div>
+      <div class="step-icon"><i class="fa-solid fa-blender"></i></div>
+    </div>
+    <div class="step" id="s3">
+      <div class="step-num">03</div>
+      <div class="step-dot"></div>
+      <div class="step-content">
+        <div class="step-title">Bottle it up</div>
+        <div class="step-desc">Use the stainless funnel to fill your four woozy bottles. Add the custom labels — now it's truly yours.</div>
+        <div class="step-tags">
+          <span class="step-tag">4 bottles</span>
+          <span class="step-tag">Stainless funnel</span>
+          <span class="step-tag">Custom labels</span>
+        </div>
+      </div>
+      <div class="step-icon"><i class="fa-solid fa-tag"></i></div>
+    </div>
+    <div class="step" id="s4">
+      <div class="step-num">04</div>
+      <div class="step-dot"></div>
+      <div class="step-content">
+        <div class="step-title">Taste &amp; share</div>
+        <div class="step-desc">Your sauce is ready in 24 hours. Keeps for months in the fridge. Or give a bottle to someone who can handle it.</div>
+        <div class="step-tags">
+          <span class="step-tag">Ready in 24h</span>
+          <span class="step-tag">Fridge-stable</span>
+          <span class="step-tag">Perfect gift</span>
+        </div>
+      </div>
+      <div class="step-icon"><i class="fa-solid fa-pepper-hot"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-orb"></div>
+  <div class="cta-drift">
+    <i class="fa-solid fa-pepper-hot"></i>
+    <i class="fa-solid fa-fire"></i>
+    <i class="fa-solid fa-pepper-hot"></i>
+  </div>
+  <div class="cta-eyebrow" id="cta-eyebrow">Limited 2026 stock</div>
+  <div class="cta-title" id="cta-title">Ready to<br><span class="fire-word">turn up the heat?</span></div>
+  <p class="cta-sub" id="cta-sub">Free shipping on orders over $50.<br>30-day satisfaction guarantee. Ships in 2 days.</p>
+  <div class="cta-buttons" id="cta-buttons">
+    <button class="cta-btn-main" onclick="document.getElementById('kits').scrollIntoView({behavior:'smooth'})">Shop all kits <i class="fa-solid fa-arrow-right"></i></button>
+    <button class="cta-btn-outline" onclick="document.getElementById('kits').scrollIntoView({behavior:'smooth'})">View ingredients</button>
+  </div>
+  <div class="cta-trust" id="cta-trust">
+    <div class="trust-item"><i class="fa-solid fa-truck-fast ti"></i> Free shipping $50+</div>
+    <div class="trust-item"><i class="fa-solid fa-circle-check ti"></i> 30-day guarantee</div>
+    <div class="trust-item"><i class="fa-solid fa-leaf ti"></i> All natural</div>
+    <div class="trust-item"><i class="fa-solid fa-star ti"></i> 4.9 / 5 rating</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#hero">HOT<span>.</span>BUILT</a>
+      <p class="footer-tagline">Craft hot sauce kits for bold kitchens. All natural. Ships in 2 days.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#kits">Citrus Grove</a>
+      <a href="#kits">Mustard</a>
+      <a href="#kits">Green Chilli</a>
+      <a href="#kits">Smoky Habanero</a>
+      <a href="#kits">Red Chilli</a>
+      <a href="#kits">Ghost Reaper</a>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <a href="#process">How it works</a>
+      <a href="#features">Why us</a>
+      <a href="#kits">Shop kits</a>
+      <a href="#cta">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of service</a>
+      <a href="#">Shipping &amp; returns</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">&copy; 2026 HOT.BUILT. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST element -->
+<div class="hb-toast" id="hbToast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="/void/New folder/assets/script.js"></script>
+<script src="/void/New folder/assets/animation.js"></script>
+</body>
+</html>
