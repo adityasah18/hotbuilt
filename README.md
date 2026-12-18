@@ -179,3 +179,4 @@ No validation is actually performed on the checkout form fields (unlike the sign
 - **State is not persisted**: reloading the page always resets the cart, closes any open modal, and restarts the hero animation. There is no `localStorage`/`sessionStorage` usage and no backend calls anywhere in the codebase.
 - **Icons are all Font Awesome classes**, not images — swapping an icon anywhere is a matter of changing the class on an `<i>` tag, no asset management involved.
 - **Both major modals (auth + checkout) are structurally similar**: an overlay with an `.open` class toggled by JS, `document.body.style.overflow` locked while open, and a fake-latency `await wait(ms)` pattern used to simulate network/server round-trips before showing a result.
+## Code by adityasah18
